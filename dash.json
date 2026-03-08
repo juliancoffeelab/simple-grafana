@@ -1,10 +1,32 @@
 {
+  "editable": true,
   "panels": [
     {
       "type": "logs",
-      "title": "My Logs",
-      "targets": [{ "expr": "{job=\"hello\"}", "refId": "A" }],
-      "gridPos": { "h": 20, "w": 24, "x": 0, "y": 0 }
+      "title": "Logs",
+      "gridPos": {
+        "h": 20,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "{job=\"hello\"}",
+          "datasource": {
+            "type": "loki",
+            "uid": "Loki"
+          }
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogLines": true
+      }
     }
-  ]
+  ],
+  "schemaVersion": 36,
+  "title": "My Dashboard",
+  "uid": "my-dash-uid"
 }
