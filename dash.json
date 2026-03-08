@@ -3,9 +3,9 @@
   "panels": [
     {
       "type": "logs",
-      "title": "Logs",
+      "title": "Hello",
       "gridPos": {
-        "h": 20,
+        "h": 10,
         "w": 24,
         "x": 0,
         "y": 0
@@ -13,6 +13,30 @@
       "targets": [
         {
           "expr": "{job=\"hello\"}",
+          "datasource": {
+            "type": "loki",
+            "uid": "Loki"
+          }
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogLines": true
+      }
+    },
+    {
+      "type": "logs",
+      "title": "All",
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "{job=~\".+\"}",
           "datasource": {
             "type": "loki",
             "uid": "Loki"
