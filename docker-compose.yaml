@@ -1,0 +1,15 @@
+services:
+  loki:
+    image: grafana/loki:latest
+    ports: ["3100:3100"]
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["3000:3000"]
+    volumes:
+      - ./ds.yaml:/etc/grafana/provisioning/datasources/ds.yaml
+      - ./prov.yaml:/etc/grafana/provisioning/dashboards/prov.yaml
+      - ./dash.json:/etc/grafana/dashboards/dash.json
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/dashboards/dash.json

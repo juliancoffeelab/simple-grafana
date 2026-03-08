@@ -1,0 +1,10 @@
+{
+  "panels": [
+    {
+      "type": "logs",
+      "title": "My Logs",
+      "targets": [{ "expr": "{job=\"hello\"}", "refId": "A" }],
+      "gridPos": { "h": 20, "w": 24, "x": 0, "y": 0 }
+    }
+  ]
+}
